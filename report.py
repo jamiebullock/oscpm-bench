@@ -199,6 +199,7 @@ def report(times, notes, compiler, buildDir, repetitions):
         f"- oscpm: {oscpmVersion(buildDir)}, measured {datetime.date.today().isoformat()}",
         "- Comparators: " + ", ".join(f"{name} {revision}" for name, revision in revisions),
         f"- Method: median wall-clock time in nanoseconds of {repetitions} repetitions; a ratio is the comparator's time over oscpm's, and the geometric mean is over the cases both took, leaving out the backtracking case",
+        "- Precision: a time can differ by about 20% between two builds of the same source, depending on where the linker places the code",
         "- Blanks: cases the comparator does not take, listed in oscpm-bench's README",
         "",
         "**Two strings in, one bool out**",
