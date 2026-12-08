@@ -49,7 +49,11 @@ void printSpaceNotes(const std::vector<oscpm_compare::SpaceRegistration>& regist
         for (std::size_t i = 0; i < cases.size(); ++i)
         {
             const oscpm_compare::SpaceAnswer& answer = registration.answers[i];
-            if (!answer.numMatches)
+            if (answer.skippedAsExponential)
+            {
+                std::cerr << "note: " << registration.name << " is not timed on space/" << cases[i].id << ": its dispatch time grows exponentially with the length of this pattern\n";
+            }
+            else if (!answer.numMatches)
             {
                 std::cerr << "note: " << registration.name << " does not take space/" << cases[i].id << '\n';
             }

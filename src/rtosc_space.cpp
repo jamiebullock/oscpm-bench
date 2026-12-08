@@ -90,6 +90,7 @@ namespace
     struct RtoscSpace
     {
         static constexpr const char* kName = "rtosc";
+        static constexpr bool kBacktracks = false;
 
         struct Prepared
         {

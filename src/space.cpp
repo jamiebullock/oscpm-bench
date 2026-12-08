@@ -63,6 +63,21 @@ namespace
     }
 }
 
+std::string longestDispatchPattern(std::size_t length)
+{
+    constexpr std::string_view head = "//";
+    constexpr std::string_view unit = "*{,a}";
+    const std::size_t numUnits = (length - head.size() - 1) / unit.size();
+    std::string pattern(head);
+    for (std::size_t i = 0; i < numUnits; ++i)
+    {
+        pattern += unit;
+    }
+    pattern.append(length - pattern.size() - 1, 'a');
+    pattern += 'b';
+    return pattern;
+}
+
 const std::vector<std::string>& spaceAddresses()
 {
     static const std::vector<std::string> all = generateAddresses();
@@ -71,10 +86,14 @@ const std::vector<std::string>& spaceAddresses()
 
 const std::vector<SpaceCase>& spaceCases()
 {
+    static const std::string longest256 = longestDispatchPattern(256);
+    static const std::string longest64 = longestDispatchPattern(64);
     static const std::vector<SpaceCase> all = {
         { "literal", "/synth3/voice/7/osc/saw/freq", 1, false },
         { "pattern", "/synth[3-6]/voice/*/osc/{saw,square}/freq", 128, false },
         { "pattern-repeated", "/synth[3-6]/voice/*/osc/{saw,square}/freq", 128, true },
+        { "longest-256", longest256.c_str(), 0, false, true },
+        { "longest-64", longest64.c_str(), 0, false, true },
     };
     return all;
 }

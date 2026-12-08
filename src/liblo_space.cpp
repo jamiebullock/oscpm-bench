@@ -65,6 +65,7 @@ namespace
     struct LibloSpace
     {
         static constexpr const char* kName = "liblo";
+        static constexpr bool kBacktracks = true;
 
         struct Prepared
         {
