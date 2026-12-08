@@ -20,7 +20,7 @@ include(FetchContent)
 FetchContent_Declare(
     oscpm
     GIT_REPOSITORY https://github.com/jamiebullock/oscpm.git
-    GIT_TAG f439d6c8bf8b167322238bb473a59e78f3d61a66 # v0.11.1
+    GIT_TAG 2400fd0e23088e5b9e094122021a945f77fac8bd # v0.12.0
 )
 
 set(BENCHMARK_ENABLE_TESTING OFF)
