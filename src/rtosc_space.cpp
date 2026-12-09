@@ -90,8 +90,6 @@ namespace
     struct RtoscSpace
     {
         static constexpr const char* kName = "rtosc";
-        static constexpr bool kBacktracks = false;
-
         struct Prepared
         {
             std::shared_ptr<Dispatcher> dispatcher;

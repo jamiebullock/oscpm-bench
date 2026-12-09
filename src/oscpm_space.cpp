@@ -42,8 +42,6 @@ namespace
     struct OscpmSpace
     {
         static constexpr const char* kName = "AddressSpace";
-        static constexpr bool kBacktracks = false;
-
         struct Prepared
         {
             std::shared_ptr<MemoisedSpace> memoised;

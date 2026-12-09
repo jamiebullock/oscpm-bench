@@ -41,7 +41,7 @@ A third table dispatches a message into a space of 1,856 registered addresses, 8
 | liblo | `lo_server_add_method` per address | `lo_server_dispatch_data` on a serialised message with no arguments |
 | rtosc | a `Ports` tree with `#N` ports for the synth, voice and channel indices | `Ports::dispatch` on a serialised message with no arguments, with a location buffer |
 
-Its cases dispatch `/synth3/voice/7/osc/saw/freq`, which reaches one address, and `/synth[3-6]/voice/*/osc/{saw,square}/freq`, which reaches 128, once and then a second time, which `AddressSpace` answers from its memo. Two more, `longest-256` and `longest-64`, dispatch a pattern of 256 or 64 bytes that reaches no address: `//` and one part of `*{,a}` repeated, the slowest message for its length found for `AddressSpace`. 256 bytes is oscpm's limit for a wildcard pattern, and 64 is a shorter limit a receiver can set for itself. The addresses and cases are defined in `src/space.cpp`.
+Its cases dispatch `/synth3/voice/7/osc/saw/freq`, which reaches one address, and `/synth[3-6]/voice/*/osc/{saw,square}/freq`, which reaches 128, once and then a second time, which `AddressSpace` answers from its memo. Two more, `longest-256` and `longest-64`, dispatch a pattern of 256 or 64 bytes that reaches every address: `//*` and a brace list of empty members, such as `//*{,,,}`, the slowest message for its length found for `AddressSpace`. 256 bytes is oscpm's limit for a wildcard pattern, and 64 is a shorter limit a receiver can set for itself. The addresses and cases are defined in `src/space.cpp`.
 
 ## Fairness
 
@@ -54,7 +54,7 @@ Known differences in the dispatch table:
 - liblo deserialises the message and allocates a source address on every dispatch; both are part of what a `lo_server` user pays. Its handlers return 0, so a literal address stops at its first match and the cost depends on where the method sits in the server's list; a pattern is matched against every method
 - rtosc dispatches a literal address only; a pattern in a message is compared byte for byte
 - Neither comparator has a memo, so the repeated row is oscpm's alone
-- liblo is not timed on the two longest rows. Its matcher backtracks, and its dispatch time for this pattern grows exponentially with the length: 0.02 s at 16 bytes, 3.9 s at 32 and 112 s at 40 on an Apple M4. rtosc does not take the pattern
+- Neither comparator is timed on the two longest rows: liblo reaches no address with the pattern, and rtosc does not take it
 
 Every matcher is timed through the same loop, with Google Benchmark's `DoNotOptimize` on the inputs and the result each iteration.
 

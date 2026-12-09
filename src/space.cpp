@@ -65,16 +65,10 @@ namespace
 
 std::string longestDispatchPattern(std::size_t length)
 {
-    constexpr std::string_view head = "//";
-    constexpr std::string_view unit = "*{,a}";
-    const std::size_t numUnits = (length - head.size() - 1) / unit.size();
+    constexpr std::string_view head = "//*{";
     std::string pattern(head);
-    for (std::size_t i = 0; i < numUnits; ++i)
-    {
-        pattern += unit;
-    }
-    pattern.append(length - pattern.size() - 1, 'a');
-    pattern += 'b';
+    pattern.append(length - head.size() - 1, ',');
+    pattern += '}';
     return pattern;
 }
 
@@ -92,8 +86,8 @@ const std::vector<SpaceCase>& spaceCases()
         { "literal", "/synth3/voice/7/osc/saw/freq", 1, false },
         { "pattern", "/synth[3-6]/voice/*/osc/{saw,square}/freq", 128, false },
         { "pattern-repeated", "/synth[3-6]/voice/*/osc/{saw,square}/freq", 128, true },
-        { "longest-256", longest256.c_str(), 0, false, true },
-        { "longest-64", longest64.c_str(), 0, false, true },
+        { "longest-256", longest256.c_str(), spaceAddresses().size(), false },
+        { "longest-64", longest64.c_str(), spaceAddresses().size(), false },
     };
     return all;
 }

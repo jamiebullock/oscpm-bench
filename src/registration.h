@@ -55,7 +55,6 @@ struct SpaceAnswer
 {
     const char* caseId;
     std::optional<std::size_t> numMatches;
-    bool skippedAsExponential = false;
 };
 
 /// The outcome of registering one dispatcher: its name and its count for
@@ -107,21 +106,15 @@ Registration registerMatcher(const std::vector<Pair>& pairs)
 
 /// Registers a benchmark named `space/<case>/<dispatcher>` for every case the
 /// dispatcher takes and reaches the expected number of addresses on.
-/// `Dispatcher` provides `kName`, `kBacktracks` and `static std::optional<P>
+/// `Dispatcher` provides `kName` and `static std::optional<P>
 /// prepare(const SpaceCase&)`, where `P` is callable with no arguments and
-/// returns the number of addresses reached. A dispatcher that backtracks is
-/// not run on an exponential case.
+/// returns the number of addresses reached.
 template <typename Dispatcher>
 SpaceRegistration registerDispatcher(const std::vector<SpaceCase>& cases)
 {
     SpaceRegistration registration { Dispatcher::kName, { } };
     for (const SpaceCase& spaceCase : cases)
     {
-        if (Dispatcher::kBacktracks && spaceCase.exponential)
-        {
-            registration.answers.push_back({ spaceCase.id, std::nullopt, true });
-            continue;
-        }
         const auto prepared = Dispatcher::prepare(spaceCase);
         if (!prepared)
         {
